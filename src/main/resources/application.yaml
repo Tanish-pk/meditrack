@@ -1,0 +1,41 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: meditrack-pro
+
+  datasource:
+    url: "jdbc:sqlite:${MEDITRACK_DB_PATH:meditrack.db}"
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      pool-name: MediTrackHikariPool
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-timeout: 30000
+      idle-timeout: 600000
+
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  mongodb:
+    uri: "${MONGO_URI:mongodb://localhost:27017/meditrack_nosql}"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+info:
+  app:
+    name: MediTrack Pro
+    description: BE 4th Year Capstone Project
+    version: 1.0.0
